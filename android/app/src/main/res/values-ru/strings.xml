@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_button">EN</string>
+    <string name="channel_name">Служба прокси</string>
+
+    <string name="st_stopped">Остановлено</string>
+    <string name="st_starting">Запуск…</string>
+    <string name="st_waiting_network">Ожидание сети</string>
+    <string name="st_connecting">Подключение…</string>
+    <string name="st_connected">Подключено</string>
+    <string name="st_retrying">Переподключение</string>
+    <string name="st_error">Ошибка</string>
+    <string name="st_sub_stopped">Нажмите «Запустить», чтобы раздать интернет этого телефона вашему серверу.</string>
+    <string name="st_sub_waiting_mobile">Ожидание мобильного интернета. Включите передачу данных.</string>
+    <string name="st_sub_waiting_wifi">Ожидание Wi‑Fi. Подключитесь к Wi‑Fi сети.</string>
+    <string name="st_sub_waiting_auto">Нет подключения к интернету.</string>
+    <string name="st_sub_connected">Трафик идёт через %1$s.</string>
+    <string name="st_sub_retry">Повтор через %1$d с · %2$s</string>
+    <string name="notif_connected_text">%1$s · %2$d соед. · %3$s</string>
+
+    <string name="lbl_server">Сервер</string>
+    <string name="lbl_device">Имя</string>
+    <string name="lbl_network">Сеть</string>
+    <string name="lbl_connections">Соединения</string>
+    <string name="lbl_traffic">Трафик ↓/↑</string>
+    <string name="lbl_uptime">В сети</string>
+
+    <string name="action_start">Запустить</string>
+    <string name="action_stop">Остановить</string>
+    <string name="action_paste">Вставить</string>
+    <string name="action_scan">QR-код</string>
+    <string name="action_allow">Разрешить</string>
+    <string name="action_disable">Отключить</string>
+    <string name="action_open">Открыть</string>
+
+    <string name="sec_code">Код подключения</string>
+    <string name="sec_code_hint">Создайте телефон в веб-панели и вставьте сюда его код.</string>
+    <string name="code_hint">Код из панели</string>
+    <string name="code_ok">Сервер: %1$s</string>
+    <string name="err_bad_code">Неверный код подключения</string>
+    <string name="code_locked">Остановите службу, чтобы изменить код</string>
+    <string name="scan_prompt">Наведите камеру на QR-код в панели</string>
+
+    <string name="sec_network">Какую сеть использовать</string>
+    <string name="mode_mobile">Только мобильный интернет</string>
+    <string name="mode_mobile_hint">Мобильный интернет используется, даже когда подключён Wi‑Fi.</string>
+    <string name="mode_wifi">Только Wi‑Fi</string>
+    <string name="mode_wifi_hint">Работает, только пока есть подключение к Wi‑Fi.</string>
+    <string name="mode_auto">Автоматически</string>
+    <string name="mode_auto_hint">Та сеть, которую телефон использует сейчас.</string>
+
+    <string name="sec_permissions">Разрешения и надёжность</string>
+    <string name="sec_permissions_hint">Нужны, чтобы Android не останавливал прокси в фоне.</string>
+    <string name="perm_notif">Уведомления</string>
+    <string name="perm_notif_sub">Показывают состояние работающей службы</string>
+    <string name="perm_battery">Оптимизация батареи</string>
+    <string name="perm_battery_sub">Нужно отключить для работы 24/7</string>
+    <string name="perm_camera">Камера</string>
+    <string name="perm_camera_sub">Только для сканирования QR-кода</string>
+    <string name="perm_vendor">Настройки приложения</string>
+    <string name="perm_vendor_sub">Xiaomi, Huawei, Samsung…: разрешите автозапуск и «без ограничений» для батареи</string>
+    <string name="autostart">Запускать автоматически после перезагрузки</string>
+    <string name="granted">Разрешено</string>
+
+    <string name="net_cellular">мобильный интернет</string>
+    <string name="net_wifi">Wi‑Fi</string>
+
+    <string name="dur_s">%1$d с</string>
+    <string name="dur_m">%1$d мин</string>
+    <string name="dur_h">%1$d ч %2$d мин</string>
+    <string name="dur_d">%1$d д %2$d ч</string>
+
+    <string name="need_permissions_title">Разрешить работу в фоне?</string>
+    <string name="need_permissions_text">Для стабильной работы прокси разрешите уведомления и отключите оптимизацию батареи для Proxiable. Иначе Android может остановить его при выключенном экране.</string>
+    <string name="later">Позже</string>
+    <string name="continue_">Продолжить</string>
+    <string name="footer">Proxiable %1$s · open source</string>
+</resources>

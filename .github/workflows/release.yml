@@ -1,0 +1,54 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: server/package-lock.json }
+      - name: Test server
+        working-directory: server
+        run: npm ci && npm test
+      - name: Package server
+        run: |
+          V=${GITHUB_REF_NAME}
+          mkdir -p out
+          tar -czf out/proxiable-server-$V.tar.gz \
+            --transform "s,^server,proxiable-server-$V," \
+            server/package.json server/package-lock.json server/src server/public server/Dockerfile \
+            deploy README.md LICENSE
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Secrets ANDROID_KEYSTORE_BASE64 / ANDROID_KEYSTORE_PASSWORD are not set"; exit 1
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > android/proxiable.jks
+          printf "storeFile=proxiable.jks\nstorePassword=%s\nkeyAlias=proxiable\nkeyPassword=%s\n" \
+            "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > android/keystore.properties
+      - name: Build APK
+        working-directory: android
+        run: |
+          V=${GITHUB_REF_NAME#v}
+          ./gradlew assembleRelease --no-daemon -PversionName=$V -PversionCode=${{ github.run_number }}
+          cp app/build/outputs/apk/release/app-release.apk ../out/proxiable-$GITHUB_REF_NAME.apk
+      - run: cd out && sha256sum * > SHA256SUMS.txt
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+          generate_release_notes: true

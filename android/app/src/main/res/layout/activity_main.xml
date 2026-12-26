@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="8dp">
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_logo" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:text="@string/app_name"
+                android:textColor="@color/text"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLang"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/lang_button"
+                app:icon="@drawable/ic_language"
+                app:iconTint="@color/muted" />
+        </LinearLayout>
+
+        <!-- Status -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/statusDot"
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:background="@drawable/dot" />
+
+                    <TextView
+                        android:id="@+id/tvStatus"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:textColor="@color/text"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvStatusSub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/muted"
+                    android:textSize="14sp" />
+
+                <GridLayout
+                    android:id="@+id/statsGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:columnCount="2">
+
+                    <TextView style="@style/StatLabel" android:text="@string/lbl_server" />
+                    <TextView android:id="@+id/tvServer" style="@style/StatValue" />
+                    <TextView style="@style/StatLabel" android:text="@string/lbl_device" />
+                    <TextView android:id="@+id/tvDevice" style="@style/StatValue" />
+                    <TextView style="@style/StatLabel" android:text="@string/lbl_network" />
+                    <TextView android:id="@+id/tvNetwork" style="@style/StatValue" />
+                    <TextView style="@style/StatLabel" android:text="@string/lbl_connections" />
+                    <TextView android:id="@+id/tvConns" style="@style/StatValue" />
+                    <TextView style="@style/StatLabel" android:text="@string/lbl_traffic" />
+                    <TextView android:id="@+id/tvTraffic" style="@style/StatValue" />
+                    <TextView style="@style/StatLabel" android:text="@string/lbl_uptime" />
+                    <TextView android:id="@+id/tvUptime" style="@style/StatValue" />
+                </GridLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToggle"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/action_start"
+                    android:textSize="17sp"
+                    app:cornerRadius="14dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Connection code -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView style="@style/CardTitle" android:text="@string/sec_code" />
+
+                <TextView
+                    style="@style/CardHint"
+                    android:text="@string/sec_code_hint" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCode"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:hint="@string/code_hint"
+                    app:endIconMode="clear_text">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etCode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:imeOptions="actionDone"
+                        android:inputType="textNoSuggestions|textMultiLine"
+                        android:maxLines="3"
+                        android:textSize="13sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPaste"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/action_paste"
+                        app:icon="@drawable/ic_paste" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnScan"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/action_scan"
+                        app:icon="@drawable/ic_qr" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Network mode -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView style="@style/CardTitle" android:text="@string/sec_network" />
+
+                <RadioGroup
+                    android:id="@+id/rgMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp">
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rbMobile"
+                        style="@style/ModeRadio"
+                        android:text="@string/mode_mobile" />
+                    <TextView style="@style/ModeHint" android:text="@string/mode_mobile_hint" />
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rbWifi"
+                        style="@style/ModeRadio"
+                        android:text="@string/mode_wifi" />
+                    <TextView style="@style/ModeHint" android:text="@string/mode_wifi_hint" />
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rbAuto"
+                        style="@style/ModeRadio"
+                        android:text="@string/mode_auto" />
+                    <TextView style="@style/ModeHint" android:text="@string/mode_auto_hint" />
+                </RadioGroup>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Permissions -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView style="@style/CardTitle" android:text="@string/sec_permissions" />
+                <TextView style="@style/CardHint" android:text="@string/sec_permissions_hint" />
+
+                <LinearLayout style="@style/PermRow">
+                    <ImageView android:id="@+id/icNotif" style="@style/PermIcon" />
+                    <LinearLayout style="@style/PermText">
+                        <TextView style="@style/PermTitle" android:text="@string/perm_notif" />
+                        <TextView style="@style/PermSub" android:text="@string/perm_notif_sub" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNotif"
+                        style="@style/PermButton"
+                        android:text="@string/action_allow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/PermRow">
+                    <ImageView android:id="@+id/icBattery" style="@style/PermIcon" />
+                    <LinearLayout style="@style/PermText">
+                        <TextView style="@style/PermTitle" android:text="@string/perm_battery" />
+                        <TextView style="@style/PermSub" android:text="@string/perm_battery_sub" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBattery"
+                        style="@style/PermButton"
+                        android:text="@string/action_disable" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/PermRow">
+                    <ImageView android:id="@+id/icCamera" style="@style/PermIcon" />
+                    <LinearLayout style="@style/PermText">
+                        <TextView style="@style/PermTitle" android:text="@string/perm_camera" />
+                        <TextView style="@style/PermSub" android:text="@string/perm_camera_sub" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCamera"
+                        style="@style/PermButton"
+                        android:text="@string/action_allow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/PermRow">
+                    <ImageView style="@style/PermIcon" android:src="@drawable/ic_settings" />
+                    <LinearLayout style="@style/PermText">
+                        <TextView style="@style/PermTitle" android:text="@string/perm_vendor" />
+                        <TextView style="@style/PermSub" android:text="@string/perm_vendor_sub" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVendor"
+                        style="@style/PermButton"
+                        android:text="@string/action_open" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/swAutostart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/autostart"
+                    android:textColor="@color/text"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tvFooter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="12dp"
+            android:textColor="@color/muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

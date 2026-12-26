@@ -1,0 +1,21 @@
+[Unit]
+Description=Proxiable phone proxy server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=proxiable
+WorkingDirectory=/opt/proxiable/server
+Environment=PROXIABLE_DATA=/var/lib/proxiable
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/proxiable
+StateDirectory=proxiable
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proxiable</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Login -->
+  <section id="login-view" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <div class="brand brand-lg"><span class="brand-mark"></span>Proxiable</div>
+      <p class="muted" data-i18n="login.subtitle"></p>
+      <label class="field">
+        <span data-i18n="login.password"></span>
+        <input type="password" id="login-password" autocomplete="current-password" required autofocus>
+      </label>
+      <div id="login-error" class="form-error" hidden></div>
+      <button class="btn btn-primary btn-block" type="submit" data-i18n="login.submit"></button>
+      <div class="login-lang"><button type="button" class="link lang-toggle"></button></div>
+    </form>
+  </section>
+
+  <!-- App -->
+  <section id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark"></span>Proxiable</div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="btn-settings" data-i18n="nav.settings"></button>
+        <button class="btn btn-ghost lang-toggle"></button>
+        <button class="btn btn-ghost" id="btn-logout" data-i18n="nav.logout"></button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="host-warning" class="banner" hidden>
+        <span data-i18n="warn.host"></span>
+        <button class="link" id="btn-fix-host" data-i18n="warn.hostFix"></button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-label" data-i18n="stats.online"></div><div class="stat-value" id="st-online">–</div></div>
+        <div class="stat"><div class="stat-label" data-i18n="stats.connections"></div><div class="stat-value" id="st-conns">–</div></div>
+        <div class="stat"><div class="stat-label" data-i18n="stats.speed"></div><div class="stat-value" id="st-speed">–</div></div>
+        <div class="stat"><div class="stat-label" data-i18n="stats.traffic"></div><div class="stat-value" id="st-traffic">–</div></div>
+      </div>
+
+      <div class="toolbar">
+        <h1 data-i18n="devices.title"></h1>
+        <div class="toolbar-right">
+          <input type="search" id="search" class="input" data-i18n-placeholder="devices.search">
+          <button class="btn btn-primary" id="btn-add"><span class="plus">+</span> <span data-i18n="devices.add"></span></button>
+        </div>
+      </div>
+
+      <div id="device-grid" class="grid"></div>
+      <div id="empty" class="empty" hidden>
+        <div class="empty-icon"></div>
+        <h2 data-i18n="devices.emptyTitle"></h2>
+        <p class="muted" data-i18n="devices.emptyText"></p>
+        <button class="btn btn-primary" id="btn-add-empty"><span class="plus">+</span> <span data-i18n="devices.add"></span></button>
+      </div>
+    </main>
+  </section>
+
+  <!-- Create device -->
+  <dialog id="dlg-create" class="modal modal-sm">
+    <form method="dialog" id="create-form">
+      <div class="modal-head"><h2 data-i18n="create.title"></h2><button class="icon-btn" value="cancel" aria-label="close">×</button></div>
+      <div class="modal-body">
+        <label class="field"><span data-i18n="field.name"></span><input id="create-name" maxlength="64" data-i18n-placeholder="create.namePh" required></label>
+        <label class="field"><span data-i18n="field.port"></span><input id="create-port" type="number" min="1" max="65535" data-i18n-placeholder="create.portPh"></label>
+        <div id="create-error" class="form-error" hidden></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" value="cancel" data-i18n="common.cancel"></button>
+        <button class="btn btn-primary" id="create-submit" value="default" data-i18n="create.submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Device details -->
+  <dialog id="dlg-device" class="modal">
+    <div class="modal-head">
+      <div class="dev-title"><span class="dot" id="dd-dot"></span><h2 id="dd-name"></h2><span class="muted" id="dd-sub"></span></div>
+      <button class="icon-btn" id="dd-close" aria-label="close">×</button>
+    </div>
+    <nav class="tabs" id="dd-tabs">
+      <button data-tab="connect" data-i18n="tab.connect"></button>
+      <button data-tab="proxy" data-i18n="tab.proxy"></button>
+      <button data-tab="status" data-i18n="tab.status"></button>
+      <button data-tab="settings" data-i18n="tab.settings"></button>
+    </nav>
+    <div class="modal-body">
+      <!-- Connect -->
+      <div class="tab-pane" data-pane="connect">
+        <div class="connect">
+          <div class="qr-wrap"><img id="dd-qr" alt="QR"></div>
+          <div class="connect-info">
+            <ol class="steps">
+              <li data-i18n="connect.s1"></li>
+              <li data-i18n="connect.s2"></li>
+              <li data-i18n="connect.s3"></li>
+              <li data-i18n="connect.s4"></li>
+            </ol>
+            <label class="field"><span data-i18n="connect.code"></span>
+              <div class="copy-row"><input id="dd-code" readonly class="mono"><button class="btn" data-copy="#dd-code" data-i18n="common.copy"></button></div>
+            </label>
+            <p class="hint" id="dd-code-target"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proxy -->
+      <div class="tab-pane" data-pane="proxy">
+        <p class="muted" data-i18n="proxy.intro"></p>
+        <div class="kv">
+          <div><span data-i18n="proxy.address"></span><code id="pp-addr"></code></div>
+          <div><span data-i18n="proxy.login"></span><code id="pp-user"></code></div>
+          <div><span data-i18n="proxy.password"></span><code id="pp-pass"></code></div>
+        </div>
+        <label class="field"><span>SOCKS5</span>
+          <div class="copy-row"><input id="pp-socks" readonly class="mono"><button class="btn" data-copy="#pp-socks" data-i18n="common.copy"></button></div>
+        </label>
+        <label class="field"><span>HTTP / HTTPS</span>
+          <div class="copy-row"><input id="pp-http" readonly class="mono"><button class="btn" data-copy="#pp-http" data-i18n="common.copy"></button></div>
+        </label>
+        <label class="field"><span>host:port:user:pass</span>
+          <div class="copy-row"><input id="pp-plain" readonly class="mono"><button class="btn" data-copy="#pp-plain" data-i18n="common.copy"></button></div>
+        </label>
+        <label class="field"><span>curl</span>
+          <div class="copy-row"><input id="pp-curl" readonly class="mono"><button class="btn" data-copy="#pp-curl" data-i18n="common.copy"></button></div>
+        </label>
+        <p class="hint" id="pp-listen-error" hidden></p>
+      </div>
+
+      <!-- Status -->
+      <div class="tab-pane" data-pane="status">
+        <div class="status-grid" id="ds-grid"></div>
+        <div class="section">
+          <h3 data-i18n="status.mode"></h3>
+          <div class="segmented" id="ds-mode">
+            <button data-mode="mobile" data-i18n="mode.mobile"></button>
+            <button data-mode="wifi" data-i18n="mode.wifi"></button>
+            <button data-mode="auto" data-i18n="mode.auto"></button>
+          </div>
+          <p class="hint" data-i18n="status.modeHint"></p>
+        </div>
+        <div class="section actions-row">
+          <button class="btn" id="ds-reconnect" data-i18n="action.reconnect"></button>
+          <button class="btn" id="ds-disconnect" data-i18n="action.disconnect"></button>
+          <button class="btn" id="ds-reset-traffic" data-i18n="action.resetTraffic"></button>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="tab-pane" data-pane="settings">
+        <form id="dset-form" class="form-grid">
+          <label class="field"><span data-i18n="field.name"></span><input id="dset-name" maxlength="64" required></label>
+          <label class="field"><span data-i18n="field.port"></span><input id="dset-port" type="number" min="1" max="65535" required></label>
+          <label class="field"><span data-i18n="field.user"></span><input id="dset-user" maxlength="255" autocomplete="off"></label>
+          <label class="field"><span data-i18n="field.pass"></span>
+            <div class="copy-row"><input id="dset-pass" maxlength="255" autocomplete="off"><button type="button" class="btn" id="dset-gen" data-i18n="common.generate"></button></div>
+          </label>
+          <label class="field span2"><span data-i18n="field.allowed"></span><input id="dset-ips" data-i18n-placeholder="field.allowedPh"></label>
+          <label class="field span2"><span data-i18n="field.note"></span><textarea id="dset-note" rows="2" maxlength="500"></textarea></label>
+          <label class="check span2"><input type="checkbox" id="dset-enabled"><span data-i18n="field.enabled"></span></label>
+          <p class="hint span2" data-i18n="field.noAuthHint"></p>
+          <div id="dset-error" class="form-error span2" hidden></div>
+          <div class="span2 form-actions"><button class="btn btn-primary" type="submit" data-i18n="common.save"></button></div>
+        </form>
+        <div class="danger">
+          <h3 data-i18n="danger.title"></h3>
+          <div class="danger-row"><div><b data-i18n="danger.regen"></b><p class="hint" data-i18n="danger.regenHint"></p></div><button class="btn btn-warn" id="dset-regen" data-i18n="danger.regenBtn"></button></div>
+          <div class="danger-row"><div><b data-i18n="danger.delete"></b><p class="hint" data-i18n="danger.deleteHint"></p></div><button class="btn btn-danger" id="dset-delete" data-i18n="danger.deleteBtn"></button></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Server settings -->
+  <dialog id="dlg-settings" class="modal modal-sm">
+    <div class="modal-head"><h2 data-i18n="settings.title"></h2><button class="icon-btn" id="set-close" aria-label="close">×</button></div>
+    <div class="modal-body">
+      <form id="host-form">
+        <label class="field"><span data-i18n="settings.publicHost"></span><input id="set-host" data-i18n-placeholder="settings.publicHostPh"></label>
+        <p class="hint" data-i18n="settings.publicHostHint"></p>
+        <label class="field"><span data-i18n="settings.proxyHost"></span><input id="set-proxy-host" data-i18n-placeholder="settings.proxyHostPh"></label>
+        <p class="hint" data-i18n="settings.proxyHostHint"></p>
+        <div class="form-actions"><button class="btn btn-primary" type="submit" data-i18n="common.save"></button></div>
+      </form>
+      <hr>
+      <form id="pw-form">
+        <h3 data-i18n="settings.password"></h3>
+        <label class="field"><span data-i18n="settings.oldPw"></span><input type="password" id="pw-old" autocomplete="current-password" required></label>
+        <label class="field"><span data-i18n="settings.newPw"></span><input type="password" id="pw-new" autocomplete="new-password" minlength="6" required></label>
+        <div id="pw-error" class="form-error" hidden></div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit" data-i18n="settings.changePw"></button></div>
+      </form>
+      <hr>
+      <div class="kv small" id="server-info"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+services:
+  proxiable:
+    build: ../server
+    restart: unless-stopped
+    # host networking: per-phone proxy ports are created on the fly
+    network_mode: host
+    environment:
+      - PROXIABLE_ADMIN_PASSWORD=change-me
+      # - PROXIABLE_PANEL_PORT=8080
+      # - PROXIABLE_TUNNEL_PORT=7000
+      # - PROXIABLE_PROXY_PORT_START=20000
+    volumes:
+      - ./data:/data

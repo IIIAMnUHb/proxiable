@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Proxiable</string>
+    <string name="lang_button">RU</string>
+    <string name="channel_name">Proxy service</string>
+
+    <string name="st_stopped">Stopped</string>
+    <string name="st_starting">Starting…</string>
+    <string name="st_waiting_network">Waiting for network</string>
+    <string name="st_connecting">Connecting…</string>
+    <string name="st_connected">Connected</string>
+    <string name="st_retrying">Reconnecting</string>
+    <string name="st_error">Error</string>
+    <string name="st_sub_stopped">Press Start to share this phone\'s internet with your server.</string>
+    <string name="st_sub_waiting_mobile">Waiting for mobile data. Turn on mobile data.</string>
+    <string name="st_sub_waiting_wifi">Waiting for Wi‑Fi. Connect to a Wi‑Fi network.</string>
+    <string name="st_sub_waiting_auto">No internet connection.</string>
+    <string name="st_sub_connected">Traffic goes out through %1$s.</string>
+    <string name="st_sub_retry">Retry in %1$d s · %2$s</string>
+    <string name="notif_connected_text">%1$s · %2$d conn. · %3$s</string>
+
+    <string name="lbl_server">Server</string>
+    <string name="lbl_device">Name</string>
+    <string name="lbl_network">Network</string>
+    <string name="lbl_connections">Connections</string>
+    <string name="lbl_traffic">Traffic ↓/↑</string>
+    <string name="lbl_uptime">Online</string>
+
+    <string name="action_start">Start</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_scan">Scan QR</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_disable">Disable</string>
+    <string name="action_open">Open</string>
+
+    <string name="sec_code">Connection code</string>
+    <string name="sec_code_hint">Create a phone in the web panel and paste its code here.</string>
+    <string name="code_hint">Code from the panel</string>
+    <string name="code_ok">Server: %1$s</string>
+    <string name="err_bad_code">Invalid connection code</string>
+    <string name="code_locked">Stop the service to change the code</string>
+    <string name="scan_prompt">Point the camera at the QR code in the panel</string>
+
+    <string name="sec_network">Which network to use</string>
+    <string name="mode_mobile">Mobile data only</string>
+    <string name="mode_mobile_hint">Mobile data is used even when Wi‑Fi is connected.</string>
+    <string name="mode_wifi">Wi‑Fi only</string>
+    <string name="mode_wifi_hint">Works only while connected to Wi‑Fi.</string>
+    <string name="mode_auto">Automatic</string>
+    <string name="mode_auto_hint">Whatever network the phone currently uses.</string>
+
+    <string name="sec_permissions">Permissions and reliability</string>
+    <string name="sec_permissions_hint">Needed so Android does not stop the proxy in the background.</string>
+    <string name="perm_notif">Notifications</string>
+    <string name="perm_notif_sub">Shows the running service status</string>
+    <string name="perm_battery">Battery optimization</string>
+    <string name="perm_battery_sub">Must be disabled for 24/7 operation</string>
+    <string name="perm_camera">Camera</string>
+    <string name="perm_camera_sub">Only to scan the QR code</string>
+    <string name="perm_vendor">App settings</string>
+    <string name="perm_vendor_sub">Xiaomi, Huawei, Samsung…: allow autostart and \"no restrictions\" for battery</string>
+    <string name="autostart">Start automatically after reboot</string>
+    <string name="granted">Granted</string>
+
+    <string name="net_cellular">mobile data</string>
+    <string name="net_wifi">Wi‑Fi</string>
+
+    <string name="dur_s">%1$d s</string>
+    <string name="dur_m">%1$d min</string>
+    <string name="dur_h">%1$d h %2$d min</string>
+    <string name="dur_d">%1$d d %2$d h</string>
+
+    <string name="need_permissions_title">Allow background work?</string>
+    <string name="need_permissions_text">For a stable proxy, allow notifications and disable battery optimization for Proxiable. Otherwise Android may stop it when the screen is off.</string>
+    <string name="later">Later</string>
+    <string name="continue_">Continue</string>
+    <string name="footer">Proxiable %1$s · open source</string>
+</resources>
