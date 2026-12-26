@@ -22,7 +22,7 @@ jobs:
           V=${GITHUB_REF_NAME}
           mkdir -p out
           tar -czf out/proxiable-server-$V.tar.gz \
-            --transform "s,^server,proxiable-server-$V," \
+            --transform "s,^server/,," --transform "s,^,proxiable-server-$V/," \
             server/package.json server/package-lock.json server/src server/public server/Dockerfile \
             deploy README.md LICENSE
 
